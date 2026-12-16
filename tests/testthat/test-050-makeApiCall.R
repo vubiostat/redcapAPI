@@ -312,3 +312,30 @@ test_that(
     expect_equal(response$status_code, 200L)
   }
 )
+
+test_that(
+  "Read only mode is respected",
+  {
+    ro <- rcon
+    ro$read_only <- function() {return(TRUE)}
+
+    expect_warning(makeApiCall(ro,
+      body = list(action='delete')),
+      'aborted')
+    expect_warning(makeApiCall(ro,
+      body = list(action='import')),
+      'aborted')
+    expect_warning(makeApiCall(ro,
+      body = list(action='rename')),
+      'aborted')
+    expect_warning(makeApiCall(ro,
+      body = list(action='switch')),
+      'aborted')
+    expect_warning(makeApiCall(ro,
+      body = list(action='createFolder')),
+      'aborted')
+    expect_warning(makeApiCall(ro,
+      body = list(data='stuff')),
+      'aborted')
+  }
+)
