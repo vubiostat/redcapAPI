@@ -194,7 +194,7 @@ makeApiCall <- function(
   )
   {
     logWarning(paste(body$content, body$action, "aborted. Connection is in read only mode."))
-    return()
+    return(1)
   }
 
   body <- utils::modifyList(body, list(token = rcon$token))
