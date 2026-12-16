@@ -1,6 +1,7 @@
 # redcapAPI (development version)
 
 * Fixed bug in pulling batched data that has zero padded record ids. #521
+* Added read only mode to connection. #527
 
 # redcapAPI 2.12.0
 
