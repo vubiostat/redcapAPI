@@ -186,6 +186,13 @@ makeApiCall <- function(
 
   checkmate::reportAssertions(coll)
 
+  if(rcon$read_only() &&
+     body$action != 'export')
+  {
+    logWarning(paste(body$content, body$action, "aborted. Connection is in read only mode."))
+    return()
+  }
+
   body <- utils::modifyList(body, list(token = rcon$token))
   body <- utils::modifyList(body, api_param)
   body <- body[lengths(body) > 0]
