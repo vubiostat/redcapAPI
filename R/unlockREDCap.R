@@ -47,7 +47,7 @@ connectAndCheck <- function(key, url, ...)
       response <- makeApiCall(
         rcon,
         body = version,
-        success_status_codes=c(200L, 301L, 302L),
+        success_status_codes=c(200L, 301L, 302L, 307L, 308L),
         redirect=FALSE
       )
 
@@ -61,7 +61,7 @@ connectAndCheck <- function(key, url, ...)
       }
 
       # No redirect, this is success
-      if(!response$status_code %in% c(301L, 302L)) return(rcon)
+      if(!response$status_code %in% c(301L, 302L, 307L, 308L)) return(rcon)
 
       # Handle redirect
       rcon <- redcapConnection(
@@ -73,7 +73,7 @@ connectAndCheck <- function(key, url, ...)
       response <- makeApiCall(
         rcon,
         body = version,
-        success_status_codes=c(200L, 301L, 302L),
+        success_status_codes=c(200L, 301L, 302L, 307L, 308L),
         redirect=FALSE
       )
 
@@ -86,7 +86,7 @@ connectAndCheck <- function(key, url, ...)
         logStop("Server URL responded with web page. Check URL.")
       }
 
-      if(response$status_code %in% c(301L, 302L))
+      if(response$status_code %in% c(301L, 302L, 307L, 308L))
         logStop(paste("Too many redirects from", url))
 
       rcon

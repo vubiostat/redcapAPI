@@ -270,14 +270,20 @@ makeApiCall <- function(
 # Unexported
 .makeApiCall_handleRedirect <- function(rcon, body, response, ...)
 {
-  if(response$status_code %in% c(301L, 302L))
+  if(response$status_code %in% c(301L, 302L, 307L, 308L))
   {
     if(response$status_code == 301L)
     {
       logWarning(paste("Permanent 301 redirect", response$url, "to", response$headers$location))
-    } else
+    } else if(response$status_code == 302L)
     {
-      logMessage(paste("Temporary 302 redirect", response$url, "to", response$headers$location))
+      logMessage(paste("Found 302 redirect", response$url, "to", response$headers$location))
+    } else if(response$status_code == 307L)
+    {
+      logMessage(paste("Temporary 307 redirect", response$url, "to", response$headers$location))
+    } else if(response$status_code == 308L)
+    {
+      logMessage(paste("Permanent 308 redirect", response$url, "to", response$headers$location))
     }
 
     # Good for a single call
